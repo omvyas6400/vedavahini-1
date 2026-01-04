@@ -1,0 +1,365 @@
+:root {
+  /* Ancient Manuscript Palette */
+  --color-primary: #D4801D;
+  /* Warm Saffron */
+  --color-primary-light: #E89542;
+  --color-secondary: #E8D5C4;
+  /* Sandalwood Beige */
+  --color-secondary-light: #F5EBE0;
+  --color-accent: #7D5A3B;
+  /* Earthen Brown */
+  --color-accent-light: #A67C52;
+  --color-sacred-gold: #FDB913;
+  --color-sacred-red: #C74536;
+
+  /* Backgrounds - Complex Parchment Stack */
+  --color-background: #FBF7F0;
+  /* Base Parchment */
+  --color-background-warm: #F4EDE3;
+  /* Darker/Warmer areas */
+  --color-surface: #FFFFFF;
+  /* Clean page surface */
+
+  --color-text-main: #3A2518;
+  /* Deep Charcoal Brown */
+  --color-text-muted: #7D5A3B;
+  --color-border: #E8D5C4;
+
+  /* Typography - Sacred & Readable */
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-serif: 'Playfair Display', serif;
+
+  --font-size-body: 1.125rem;
+  /* 18px */
+  --font-size-sm: 1rem;
+  --line-height-body: 1.7;
+  --line-height-heading: 1.25;
+
+  /* Spacing - Divine Space / Breath-giving */
+  --spacing-xs: 0.75rem;
+  --spacing-sm: 1.5rem;
+  --spacing-md: 2.5rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+  --spacing-2xl: 8rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 2rem;
+  /* Smooth, scroll-like corners */
+
+  /* Shadows - Layered Silk / Lifted Paper */
+  --shadow-sm: 0 4px 12px rgba(58, 37, 24, 0.04);
+  --shadow-md: 0 8px 30px rgba(58, 37, 24, 0.08);
+  /* Lifted Sheet */
+  --shadow-lg: 0 20px 50px rgba(58, 37, 24, 0.12);
+  /* Floating Layer */
+  --shadow-inner: inset 0 0 40px rgba(125, 90, 59, 0.03);
+  /* Aged paper edge */
+}
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  /* Enhanced Parchment Background */
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(212, 128, 29, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(125, 90, 59, 0.03) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Texture Utility - Subtle Grain (Global) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+  /* Noise texture */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  /* Blends nicely with parchment colors */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-serif);
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+  color: var(--color-text-main);
+  margin-bottom: var(--spacing-sm);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* Utilities */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Sheet Layer Utility - The "Placed Scroll" Effect */
+.sheet-layer {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+  position: relative;
+  border: 1px solid rgba(232, 213, 196, 0.4);
+  /* Subtle sandalwood border */
+  /* Ensure decorations stay inside */
+}
+
+/* Global Transitions */
+a,
+button,
+input,
+select,
+textarea,
+.card {
+  transition-duration: 300ms;
+  transition-timing-function: ease-out;
+}
+
+/* Form Styles - Micro interactions */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(212, 128, 29, 0.15);
+  /* Saffron Glow */
+  outline: none;
+}
+
+/* Accessibility: High Contrast Focus for Keyboard Users */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Accessibility: Skip to Content Link */
+.skip-to-content {
+  position: absolute;
+  top: -9999px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-primary);
+  color: white;
+  padding: 1rem 2rem;
+  z-index: 9999;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  font-weight: bold;
+  opacity: 0;
+  transition: top 0.3s;
+}
+
+.skip-to-content:focus {
+  top: 0;
+  opacity: 1;
+}
+
+input.valid,
+select.valid,
+textarea.valid {
+  border-color: #2e7d32;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: #c62828;
+  background-color: rgba(198, 40, 40, 0.02);
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Decoration 1: Rangoli Corners (Subtle flourishes) */
+.sheet-layer::before,
+.sheet-layer::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(circle at center, var(--color-primary-light) 1px, transparent 1.5px);
+  background-size: 10px 10px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.sheet-layer::before {
+  top: -60px;
+  left: -60px;
+  transform: rotate(45deg);
+  border: 1px dashed var(--color-primary);
+  border-radius: 50%;
+}
+
+.sheet-layer::after {
+  bottom: -60px;
+  right: -60px;
+  transform: rotate(45deg);
+  border: 1px dashed var(--color-primary);
+  border-radius: 50%;
+}
+
+/* Decoration 2: Mandala Divider (Horizontal separator) */
+.mandala-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--spacing-lg) 0;
+  opacity: 0.4;
+}
+
+.mandala-divider::before,
+.mandala-divider::after {
+  content: "";
+  height: 1px;
+  width: 100px;
+  background: var(--color-primary);
+  display: block;
+  margin: 0 1rem;
+}
+
+/* Add inner shadow for depth on larger screens */
+@media (min-width: 768px) {
+  .sheet-layer>* {
+    position: relative;
+    z-index: 2;
+    /* Content sits above decorations */
+  }
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-sacred {
+  color: var(--color-sacred-red);
+}
+
+.text-highlight {
+  color: var(--color-primary);
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-8 {
+  margin-bottom: 2rem;
+}
+
+.mb-12 {
+  margin-bottom: 3rem;
+}
+
+/* Button Component */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: rgba(212, 128, 29, 0.05);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2.5rem;
+    --spacing-xl: 3.5rem;
+    --spacing-2xl: 5rem;
+    --font-size-body: 1rem;
+  }
+
+  .sheet-layer {
+    padding: var(--spacing-lg) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-md) 0;
+  }
+
+  .sheet-layer::before,
+  .sheet-layer::after {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: -40px;
+  }
+
+  .sheet-layer::after {
+    bottom: -40px;
+    right: -40px;
+    top: auto;
+    left: auto;
+  }
+}
